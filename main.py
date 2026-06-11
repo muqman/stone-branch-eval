@@ -1,6 +1,9 @@
 import os
 import sys
+import logging
 from uac_api import UniversalController
+
+logging.disable(logging.CRITICAL)
 
 # Configuration — loaded from environment variables, never hardcoded
 UAC_URL = os.environ.get("UAC_URL", "https://atlantatraining.stonebranchdev.cloud/")
@@ -39,11 +42,10 @@ def get_tasks(uac):
         try:
             # Get full task definition
             details = uac.tasks.get_task(taskname=task_name)
-            
             print("=" * 50)
             print(f"Task Name:   {details.get('name', 'N/A')}")
-            print(f"Description: {details.get('description', 'N/A')}")
-            print(f"Agent:       {details.get('agentName', 'N/A')}")
+            print(f"Description: {details.get('summary', 'N/A')}")
+            print(f"Agent:       {details.get('agent') or details.get('agentVar', 'N/A')}")
             print(f"Command:     {details.get('command', 'N/A')}")
             print(f"Type:        {details.get('type', 'N/A')}")
             
