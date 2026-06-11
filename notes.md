@@ -43,3 +43,10 @@ session one:
 - Reason: I'm screen sharing during the demo and submitting to Git
 - If token was in the code, anyone who sees the screen or repo has it
 - export UAC_TOKEN= sets it for the terminal session only
+
+
+## Challenge: Server Response Time
+- Server connects fine (TCP + TLS handshake succeeds)
+- But responses are slow — added timeout handling to code
+- Real world lesson: always handle slow/unresponsive APIs gracefully
+- Solution: ssl_verify and timeout parameters on the connection
